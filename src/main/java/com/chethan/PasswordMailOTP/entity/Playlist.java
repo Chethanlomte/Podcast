@@ -1,9 +1,16 @@
 package com.chethan.PasswordMailOTP.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.List;
 
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Setter
+@Getter
+@Entity
 public class Playlist {
 
     @Id

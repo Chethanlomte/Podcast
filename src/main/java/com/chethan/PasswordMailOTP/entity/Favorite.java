@@ -24,10 +24,5 @@ public class Favorite {
     @JoinColumn(name = "podcast_id")
     private Podcast podcast;
 
-//
-//    @ManyToOne
-//    @JoinColumn(name = "podcast_id")
-//    private Podcast podcast;
-
 
 }
