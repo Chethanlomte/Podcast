@@ -1,5 +1,6 @@
 package com.chethan.PasswordMailOTP.controller;
 
+import com.chethan.PasswordMailOTP.dto.FavoriteDTO;
 import com.chethan.PasswordMailOTP.entity.Favorite;
 import com.chethan.PasswordMailOTP.service.FavoriteService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/favorites")
@@ -18,13 +20,13 @@ public class FavoriteController {
     private FavoriteService favoriteService;
 
 
-    @PostMapping("/{user_id}/{podcast_id}")
-    public ResponseEntity<String> toggleFavorite(@PathVariable Long userId, @PathVariable Long podcastId){
+    @PostMapping("/{userId}/{podcastId}")
+    public ResponseEntity<Map<String, Object>> toggleFavorite(@PathVariable Long userId, @PathVariable Long podcastId){
         return ResponseEntity.ok(favoriteService.toggleFavorite(userId, podcastId));
     }
 
     @PostMapping("/{userId}")
-    public ResponseEntity<List<Favorite>> getFavorite(@PathVariable Long userId){
+    public ResponseEntity<List<FavoriteDTO>> getFavorite(@PathVariable Long userId){
         return ResponseEntity.ok(favoriteService.getFavorite(userId));
     }
 }

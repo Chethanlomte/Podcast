@@ -14,7 +14,11 @@ public class PlaylistService {
 
     @Autowired
     private UserRepo userRepo;
+
+    @Autowired
     private PodcastRepo podcastRepo;
+
+    @Autowired
     private PlaylistRepo playlistRepo;
 
     public Playlist createPlaylist(Long userId, String name) {
